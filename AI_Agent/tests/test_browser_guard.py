@@ -108,7 +108,7 @@ def test_names_are_checked_on_every_address() -> None:
     assert run("router.example") == "private"
     assert run("v6local.example") == "link_local"
     assert run("missing.example") == "unresolvable"
-    assert run("public.example", port=8765) == "port"
+    assert run("public.example", port=8770) == "port"
     assert run("public.example", port=22) == "port"
     for name in ("localhost", "foo.localhost", "printer.local", "test.invalid", "x.internal"):
         assert run(name) == "local_name"

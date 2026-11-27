@@ -159,13 +159,13 @@ def test_attach_with_chrome_waits_then_opens_or_says_so(
 
 
 def test_the_shell_command_carries_the_wait_and_the_words(settings: Settings) -> None:
-    cmd = launcher.shell_command(settings, 8765, 9, attach=True)
+    cmd = launcher.shell_command(settings, 8770, 9, attach=True)
     i = cmd.index("--wait-for-brain")
     assert float(cmd[i + 1]) == waiting.ATTACH_WAIT_S
     name = settings.assistant.name
     assert cmd[cmd.index("--starting-notice") + 1].startswith(name)
     assert name in cmd[cmd.index("--late-notice") + 1] and "{name}" not in " ".join(cmd)
-    assert "--wait-for-brain" not in launcher.shell_command(settings, 8765, 9)
+    assert "--wait-for-brain" not in launcher.shell_command(settings, 8770, 9)
 
 
 # --- waiting for the brain ------------------------------------------------------------

@@ -34,8 +34,8 @@ def test_serve_refuses_non_loopback_host(capsys: pytest.CaptureFixture[str]) -> 
 def test_loopback_and_origins() -> None:
     assert all(is_loopback(h) for h in ("127.0.0.1", "localhost", "::1", "[::1]"))
     assert not is_loopback("lan.example") and not is_loopback("0.0.0.0")
-    assert "http://localhost:8765" in allowed_origins(8765)
-    assert "http://dev.local:5173" in allowed_origins(8765, ["http://dev.local:5173/"])
+    assert "http://localhost:8770" in allowed_origins(8770)
+    assert "http://dev.local:5173" in allowed_origins(8770, ["http://dev.local:5173/"])
 
 
 def test_browser_command_uses_isolated_profile(
@@ -44,9 +44,9 @@ def test_browser_command_uses_isolated_profile(
     monkeypatch.setattr(
         launch.shutil, "which", lambda n: f"/usr/bin/{n}" if n == "chromium" else None
     )
-    cmd = launch.browser_command("http://127.0.0.1:8765", tmp_path / "chrome-profile")
+    cmd = launch.browser_command("http://127.0.0.1:8770", tmp_path / "chrome-profile")
     assert cmd is not None and cmd[0] == "/usr/bin/chromium"
-    assert "--app=http://127.0.0.1:8765" in cmd
+    assert "--app=http://127.0.0.1:8770" in cmd
     assert f"--user-data-dir={tmp_path / 'chrome-profile'}" in cmd
     sealed = (
         "--proxy-server=http://127.0.0.1:9",
@@ -173,7 +173,7 @@ def test_window_starts_server_then_browser(
     monkeypatch.setattr(launch.shutil, "which", lambda n: "/usr/bin/google-chrome")
     s = _settings_in(settings, tmp_path)
     assert launch.open_window(s, spawn=spawn) == 0  # type: ignore[arg-type]
-    assert spawned[0][-5:] == ["serve", "--host", "127.0.0.1", "--port", "8765"]
+    assert spawned[0][-5:] == ["serve", "--host", "127.0.0.1", "--port", "8770"]
     assert spawned[1][0] == "/usr/bin/google-chrome"
 
 
@@ -189,7 +189,7 @@ def test_window_without_chrome_does_not_open_default_browser(
     s = _settings_in(settings, tmp_path)
     rc = launch.open_window(s, spawn=lambda cmd, **_: spawned.append(cmd))  # type: ignore[arg-type,func-returns-value]
     assert rc == 0 and spawned == []
-    assert "Open http://127.0.0.1:8765 yourself" in capsys.readouterr().out
+    assert "Open http://127.0.0.1:8770 yourself" in capsys.readouterr().out
 
 
 def test_window_reports_server_that_never_starts(

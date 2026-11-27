@@ -23,7 +23,7 @@ T = TypeVar("T")
 PAGES = {
     "/home": """<title>Home page</title><h1>Welcome</h1><p>The answer is 42.</p>
         <a href="/next">Next page</a> <a href="javascript:alert(1)">Script link</a>
-        <a href="http://127.0.0.1:8765/api/health">Brain</a> <button>Do something</button>""",
+        <a href="http://127.0.0.1:8770/api/health">Brain</a> <button>Do something</button>""",
     "/next": "<title>Second</title><h1>Page two</h1><p>Pune is in Maharashtra.</p>",
     "/other": "<title>Other</title><p>Another tab.</p>",
     # a bot challenge like DuckDuckGo's: no result links, only the engine's own
@@ -32,7 +32,7 @@ PAGES = {
     # a results page like DuckDuckGo's HTML one: links go through /l/?uddg=<real address>
     "/search": """<title>Results</title>
         <a href="/l/?uddg=https%3A%2F%2Ftest.invalid%2Fnext&rut=1">First result</a>
-        <a href="//test.invalid/l/?uddg=http%3A%2F%2F127.0.0.1%3A8765%2Fapi%2Fhealth">Local</a>""",
+        <a href="//test.invalid/l/?uddg=http%3A%2F%2F127.0.0.1%3A8770%2Fapi%2Fhealth">Local</a>""",
 }
 
 

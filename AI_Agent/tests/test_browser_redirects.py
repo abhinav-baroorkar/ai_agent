@@ -19,7 +19,7 @@ def test_unwraps_only_the_engines_own_redirect() -> None:
     base = "https://html.duckduckgo.com/html/?q=x"
     assert unwrap(_ddg("https://example.org/a?b=1"), base, ENGINE) == "https://example.org/a?b=1"
     # private destinations are unwrapped too: the proxy refuses them at the final hop
-    assert unwrap(_ddg("http://127.0.0.1:8765/"), base, ENGINE) == "http://127.0.0.1:8765/"
+    assert unwrap(_ddg("http://127.0.0.1:8770/"), base, ENGINE) == "http://127.0.0.1:8770/"
     for scheme in ("javascript:alert(1)", "file:///etc/passwd", "data:text/html,x"):
         assert unwrap(_ddg(scheme), base, ENGINE).startswith("https://duckduckgo.com/l/")
     other = "https://evil.example/l/?uddg=https%3A%2F%2Fexample.org"

@@ -10,7 +10,7 @@ measured from the moment `audio_stop` is sent (the end of speech):
   tts_end / idle   speech finished / turn over
 
 Usage (from AI_Agent/, server running with the voice extra):
-  uv run python bench/voice_e2e.py --port 8765 [--turns 3] [--out DIR]
+  uv run python bench/voice_e2e.py --port 8770 [--turns 3] [--out DIR]
 """
 
 from __future__ import annotations
@@ -123,7 +123,7 @@ def main() -> int:
     p = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--port", type=int, default=8770)
     p.add_argument("--profile", default=None)
     p.add_argument("--turns", type=int, default=3)
     p.add_argument("--out", type=Path, default=None)

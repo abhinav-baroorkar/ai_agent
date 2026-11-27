@@ -103,10 +103,10 @@ def test_the_launcher_raises_an_open_window_or_starts_one(
         spawned.append((cmd, kw))
 
     monkeypatch.setenv("DISPLAY", ":0")
-    raised = launcher.open_shell(settings, 8765, 9, wake=True, spawn=spawn, ask=lambda p, c: True)
+    raised = launcher.open_shell(settings, 8770, 9, wake=True, spawn=spawn, ask=lambda p, c: True)
     assert raised == "raised" and spawned == []
     up = lambda p, c: c == "ping"  # noqa: E731  (the new window answers the start check)
-    got = launcher.open_shell(settings, 8765, 9, spawn=spawn, ask=up)
+    got = launcher.open_shell(settings, 8770, 9, spawn=spawn, ask=up)
     assert got == "started" and spawned[0][1]["start_new_session"] is True
     cmd = spawned[0][0]
     assert cmd[1:3] == ["-m", "sasha.app.shell"] and "--wake" not in cmd
@@ -114,20 +114,20 @@ def test_the_launcher_raises_an_open_window_or_starts_one(
     assert settings.assistant.name in cmd[cmd.index("--notice") + 1]  # from assistant.yaml
     monkeypatch.setattr(launcher.shutil, "which", lambda n: "/usr/bin/systemd-run")
     launcher.open_shell(
-        settings, 8765, 9, wake=True, as_unit=True, spawn=spawn, ask=up, unit_alive=lambda: True
+        settings, 8770, 9, wake=True, as_unit=True, spawn=spawn, ask=up, unit_alive=lambda: True
     )
     unit = spawned[1][0]
     assert unit[:3] == ["systemd-run", "--user", f"--unit={single.DESKTOP_ID}"]
     assert unit[-1] == "--wake"
     assert "--setenv=DISPLAY=:0" in unit  # the session's display reaches the unit
     monkeypatch.delenv("XDG_RUNTIME_DIR", raising=False)
-    assert launcher.open_shell(settings, 8765, 9, spawn=spawn, ask=lambda p, c: False) == (
+    assert launcher.open_shell(settings, 8770, 9, spawn=spawn, ask=lambda p, c: False) == (
         "no_session"  # never a socket in a shared folder such as /tmp
     )
     monkeypatch.setenv("XDG_RUNTIME_DIR", str(run))
     monkeypatch.delenv("DISPLAY")
     monkeypatch.delenv("WAYLAND_DISPLAY", raising=False)
-    assert launcher.open_shell(settings, 8765, 9, spawn=spawn, ask=lambda p, c: False) == (
+    assert launcher.open_shell(settings, 8770, 9, spawn=spawn, ask=lambda p, c: False) == (
         "no_display"
     )
 

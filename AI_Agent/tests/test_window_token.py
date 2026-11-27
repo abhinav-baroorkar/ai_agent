@@ -126,9 +126,9 @@ def test_the_server_writes_the_token_at_start_and_removes_it_at_stop(tmp_path: P
 
 
 def test_the_start_page_carries_the_token_privately(tmp_path: Path) -> None:
-    page = write_start_page(tmp_path / "chrome-profile", "http://127.0.0.1:8765", TOKEN)
+    page = write_start_page(tmp_path / "chrome-profile", "http://127.0.0.1:8770", TOKEN)
     assert page.name == START_PAGE and _mode(page) == 0o600 and _mode(page.parent) == 0o700
-    assert f'location.replace("http://127.0.0.1:8765/#t={TOKEN}")' in page.read_text()
+    assert f'location.replace("http://127.0.0.1:8770/#t={TOKEN}")' in page.read_text()
 
 
 class _Proc:
@@ -181,7 +181,7 @@ def test_without_a_token_file_the_window_opens_plainly_and_says_so(
     monkeypatch.setattr(launch, "dead_proxy_port", lambda: 9)
     s = _settings_in(settings, tmp_path)
     assert launch.open_window(s, spawn=lambda cmd, **kw: spawned.append(cmd) or _Proc()) == 0  # type: ignore[arg-type,func-returns-value]
-    assert "--app=http://127.0.0.1:8765" in spawned[0]
+    assert "--app=http://127.0.0.1:8770" in spawned[0]
     assert "browser panel will be refused" in capsys.readouterr().out
 
 
@@ -193,7 +193,7 @@ def test_the_app_shell_reads_the_token_itself_and_loads_it_as_a_fragment(
     from sasha.app.launcher import shell_command
     from sasha.app.shell import start_url
 
-    cmd = shell_command(_settings_in(settings, tmp_path), 8765, 9)
+    cmd = shell_command(_settings_in(settings, tmp_path), 8770, 9)
     assert cmd[cmd.index("--state-dir") + 1].endswith("state") and TOKEN not in " ".join(cmd)
-    assert start_url(8765, "/", TOKEN) == f"http://127.0.0.1:8765/#t={TOKEN}"
-    assert start_url(8765, "/", None) == "http://127.0.0.1:8765/"
+    assert start_url(8770, "/", TOKEN) == f"http://127.0.0.1:8770/#t={TOKEN}"
+    assert start_url(8770, "/", None) == "http://127.0.0.1:8770/"
