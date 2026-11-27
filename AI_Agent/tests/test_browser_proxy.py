@@ -73,7 +73,7 @@ def run(
 def test_connect_to_refused_addresses_gets_403() -> None:
     table = {"router.example": ["192.168.1.1"], "mixed.example": [PUBLIC, "127.0.0.1"]}
     targets = [
-        b"127.0.0.1:8765",
+        b"127.0.0.1:8770",
         b"127.0.0.1:443",
         b"[::1]:443",
         b"10.0.0.1:443",
@@ -89,7 +89,7 @@ def test_connect_to_refused_addresses_gets_403() -> None:
     out, proxy, connected = run({**table, "public.example": [PUBLIC]}, *reqs)
     assert all(o.startswith(b"HTTP/1.1 403") for o in out), out
     assert connected == []
-    # the port is checked first, so 127.0.0.1:8765 counts as "port"
+    # the port is checked first, so 127.0.0.1:8770 counts as "port"
     assert proxy.stats.refused == {
         "loopback": 4,
         "private": 2,
@@ -121,7 +121,7 @@ def test_plain_http_is_rewritten_and_hop_headers_dropped() -> None:
 
 
 def test_plain_http_to_loopback_is_refused() -> None:
-    req = b"GET http://127.0.0.1:8765/api/health HTTP/1.1\r\nHost: 127.0.0.1:8765\r\n\r\n"
+    req = b"GET http://127.0.0.1:8770/api/health HTTP/1.1\r\nHost: 127.0.0.1:8770\r\n\r\n"
     out, _, connected = run({}, (req, b""))
     assert out[0].startswith(b"HTTP/1.1 403") and connected == []
 

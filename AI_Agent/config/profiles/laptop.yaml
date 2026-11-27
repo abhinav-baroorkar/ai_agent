@@ -17,7 +17,7 @@ telemetry:
   log_text: false          # don't store user text unless explicitly enabled
 server:
   host: 127.0.0.1          # v0 has no auth: loopback only
-  port: 8765
+  port: 8770
   allowed_origins: []      # extra browser origins allowed besides the server's own
 stt:
   backend: faster-whisper

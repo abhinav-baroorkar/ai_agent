@@ -148,7 +148,7 @@ def test_unknown_api_route_is_json_404(client: TestClient) -> None:
 
 def test_foreign_host_header_refused(h: Harness) -> None:
     """DNS rebinding: a page on evil.example resolving to 127.0.0.1."""
-    client = TestClient(h.client().app, base_url="http://evil.example:8765")
+    client = TestClient(h.client().app, base_url="http://evil.example:8770")
     r = client.get("/api/health")
     assert r.status_code == 403 and r.json() == {"error": "Host not allowed"}
 
@@ -163,7 +163,7 @@ def test_cross_site_post_refused(client: TestClient) -> None:
 
 
 def test_localhost_names_allowed(h: Harness) -> None:
-    for base in ("http://localhost:8765", "http://[::1]:8765"):
+    for base in ("http://localhost:8770", "http://[::1]:8770"):
         assert TestClient(h.client().app, base_url=base).get("/api/health").status_code == 200
 
 

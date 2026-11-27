@@ -51,7 +51,7 @@ def _dying_shell(spawned: list[list[str]]) -> Any:
 
 def test_a_shell_that_dies_at_once_is_failed_not_started(local: Settings) -> None:
     spawned: list[list[str]] = []
-    how = launcher.open_shell(local, 8765, 9, spawn=_dying_shell(spawned), ask=lambda p, c: False)
+    how = launcher.open_shell(local, 8770, 9, spawn=_dying_shell(spawned), ask=lambda p, c: False)
     assert how == "failed"
     log = start_check.log_path(local)
     assert log.stat().st_mode & 0o777 == 0o600
@@ -86,8 +86,8 @@ def test_sasha_window_falls_back_to_chrome_and_says_why(
     )
     err = capsys.readouterr()
     assert expected in err.err and "sudo apt install libxcb-cursor0" in err.err
-    assert "Opened http://127.0.0.1:8765." not in err.out  # never for the shell that died
-    assert "Opened http://127.0.0.1:8765 in an app window." in err.out  # the Chrome one
+    assert "Opened http://127.0.0.1:8770." not in err.out  # never for the shell that died
+    assert "Opened http://127.0.0.1:8770 in an app window." in err.out  # the Chrome one
     assert window == [expected]
 
 

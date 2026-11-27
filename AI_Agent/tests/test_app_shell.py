@@ -12,7 +12,7 @@ import pytest
 
 from sasha.app import policy
 
-PORT = 8765
+PORT = 8770
 HAS_QT = (
     subprocess.run(
         [sys.executable, "-c", "import PySide6.QtWebEngineWidgets"], capture_output=True
@@ -23,40 +23,40 @@ HAS_QT = (
 
 def test_requests_only_reach_the_brain() -> None:
     ok = [
-        "http://127.0.0.1:8765/",
-        "http://127.0.0.1:8765/js/app.js?x=1",
-        "ws://127.0.0.1:8765/ws?bot=main",
-        "ws://127.0.0.1:8765/ws/browser",
+        "http://127.0.0.1:8770/",
+        "http://127.0.0.1:8770/js/app.js?x=1",
+        "ws://127.0.0.1:8770/ws?bot=main",
+        "ws://127.0.0.1:8770/ws/browser",
         "data:image/png;base64,AAAA",
-        "blob:http://127.0.0.1:8765/abc",
+        "blob:http://127.0.0.1:8770/abc",
     ]
     for url in ok:
         assert policy.request_allowed(url, PORT), url
     refused = [
         "http://127.0.0.1:8766/",  # another local service
         "ws://127.0.0.1:9000/ws",
-        "http://localhost:8765/",  # only the exact address the shell loads
-        "https://127.0.0.1:8765/",
+        "http://localhost:8770/",  # only the exact address the shell loads
+        "https://127.0.0.1:8770/",
         "http://example.org/",
         "https://fonts.example/x.woff2",
         "file:///etc/passwd",
-        "http://user:pw@127.0.0.1:8765/",
+        "http://user:pw@127.0.0.1:8770/",
         "http://127.0.0.1:99999/",
-        "ftp://127.0.0.1:8765/",
+        "ftp://127.0.0.1:8770/",
     ]
     for url in refused:
         assert not policy.request_allowed(url, PORT), url
 
 
 def test_navigation_stays_home_and_only_the_microphone_is_granted() -> None:
-    assert policy.navigation_allowed("http://127.0.0.1:8765/#settings", PORT)
+    assert policy.navigation_allowed("http://127.0.0.1:8770/#settings", PORT)
     assert policy.navigation_allowed("about:blank", PORT)
     for url in ("http://example.org/", "http://127.0.0.1:8766/", "javascript:alert(1)"):
         assert not policy.navigation_allowed(url, PORT), url
-    assert policy.permission_allowed("http://127.0.0.1:8765/", "MediaAudioCapture", PORT)
+    assert policy.permission_allowed("http://127.0.0.1:8770/", "MediaAudioCapture", PORT)
     for origin, kind in (
-        ("http://127.0.0.1:8765", "MediaVideoCapture"),
-        ("http://127.0.0.1:8765", "Notifications"),
+        ("http://127.0.0.1:8770", "MediaVideoCapture"),
+        ("http://127.0.0.1:8770", "Notifications"),
         ("http://127.0.0.1:8766", "MediaAudioCapture"),
         ("https://example.org", "MediaAudioCapture"),
     ):
@@ -101,12 +101,12 @@ def test_no_devtools_port_and_our_flags_only() -> None:
         "QTWEBENGINE_INSPECTOR_SERVER": "127.0.0.1:9222",
         "QTWEBENGINE_CHROMIUM_FLAGS": "--remote-debugging-port=9222",
     }
-    harden_environment(env, 9, 8765)
+    harden_environment(env, 9, 8770)
     assert "QTWEBENGINE_REMOTE_DEBUGGING" not in env and "QTWEBENGINE_INSPECTOR_SERVER" not in env
     flags = env["QTWEBENGINE_CHROMIUM_FLAGS"]
     assert "remote-debugging" not in flags
     assert "--dns-prefetch-disable" in flags and "--proxy-server=http://127.0.0.1:9" in flags
-    assert "--proxy-bypass-list=<-loopback>;127.0.0.1:8765" in flags  # only the brain direct
+    assert "--proxy-bypass-list=<-loopback>;127.0.0.1:8770" in flags  # only the brain direct
 
 
 @pytest.mark.skipif(not HAS_QT, reason="the `app` extra (PySide6) is not installed")

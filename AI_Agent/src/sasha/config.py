@@ -136,7 +136,7 @@ class ServerConfig(BaseModel):
     """The brain server (`sasha serve`). v0 has no auth, so it listens on loopback only."""
 
     host: str = "127.0.0.1"
-    port: int = 8765
+    port: int = 8770
     allowed_origins: list[str] = Field(default_factory=list)  # besides the server's own
     max_sockets: int = Field(default=4, ge=1, le=64)  # open /ws connections at once
 

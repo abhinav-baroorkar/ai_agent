@@ -10,7 +10,7 @@ from typing import Any
 from fastapi.testclient import TestClient
 
 from sasha.bots import BotStore
-from sasha.config import Settings
+from sasha.config import ServerConfig, Settings
 from sasha.connectors import ConnectorRegistry, SetupCheck, TestResult
 from sasha.pipeline.llm import LLMCancelled, LLMResponse, Message, ToolCall
 from sasha.pipeline.stt import Transcript
@@ -21,9 +21,10 @@ from sasha.server.wake_truth import wake_control_allowed
 from sasha.state import JsonStore
 from sasha.tools import Tool
 
-BASE_URL = "http://127.0.0.1:8765"
-OWN_ORIGIN = "http://127.0.0.1:8765"
-WS = "ws://127.0.0.1:8765"  # the test client's default Host would be refused
+PORT = ServerConfig().port  # follows the default, so a port change needs no test edits
+BASE_URL = f"http://127.0.0.1:{PORT}"
+OWN_ORIGIN = BASE_URL
+WS = f"ws://127.0.0.1:{PORT}"  # the test client's default Host would be refused
 
 
 def resp(content: str = "", calls: list[ToolCall] | None = None) -> LLMResponse:

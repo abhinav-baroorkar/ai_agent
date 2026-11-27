@@ -3,7 +3,7 @@
 Owner of this file: Primary. Staff SDE copies it to `AI_reference/api-contract.md`
 in the server branch. To change it, ask Primary; don't change it on your own.
 
-The brain is one local server. Default bind `127.0.0.1:8765`. The same server
+The brain is one local server. Default bind `127.0.0.1:8770`. The same server
 serves the web UI (static files from `AI_Agent/src/sasha/avatar/web/`) at `/`.
 Later, other devices (satellites) use this same protocol over Wi-Fi with a
 per-device token; v0 has no auth because it only listens on localhost.
