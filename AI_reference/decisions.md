@@ -864,3 +864,9 @@ list them as changed. Decisions, with reasons:
   passes even if the owner named a different item's label.
 - **Not tried by the owner yet:** the Memory screen and the Home card for waiting voice notes, and a
   real voice note.
+
+## 2026-11-27 — The brain's default port is 8770
+
+- **Choice:** `ServerConfig.port` and the laptop profile move from 8765 to 8770.
+- **Why:** another local program on the owner's laptop listens on 8765. The brain failed to bind, and the app window opened that program's page instead of the assistant. Both have to run at login.
+- **Also:** `tests/server_fakes.py` now takes its URLs from `ServerConfig().port`, so a later port change needs no test edits.
