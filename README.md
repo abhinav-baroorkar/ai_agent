@@ -1,9 +1,10 @@
 # Local AI Agent
 
-A fully local, open-source voice assistant for the home. It speaks **Marathi and
-English**, controls devices through **Home Assistant**, helps with email
-(drafts only) and shows an animated face on a spare screen. Built on a desktop
-GPU first, then ported to a **Jetson Orin Nano**.
+A work-in-progress, open-source local assistant for the home. The goal is a
+voice assistant that speaks **Marathi and English**, controls devices through
+**Home Assistant**, helps with email (drafts only), and shows an animated face
+on a spare screen. It is being built on a desktop GPU first, with a
+**Jetson Orin Nano** port planned.
 
 The default persona is "Sasha", but it is **renamable**: the name, pronouns,
 wake word, voice and languages all come from
